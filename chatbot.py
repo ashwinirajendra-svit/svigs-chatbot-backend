@@ -37,8 +37,9 @@ def index():
 # Configure logging
 #logging.basicConfig(level=logging.ERROR)
 
-from secret_key import openapi_key
-os.environ['OPENAI_API_KEY'] = openapi_key
+import os
+openai_api_key = os.environ.get("OPENAI_API_KEY")
+
 # set openai key for direct openai usage
 #openai.api_key = os.environ.get("OPENAI_API_KEY")
 
@@ -423,3 +424,4 @@ if __name__ == '__main__':
     import os
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port)
+
